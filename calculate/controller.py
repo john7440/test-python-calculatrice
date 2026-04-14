@@ -49,8 +49,11 @@ class Controller:
             self.result = self.operator.substraction(operation)
         elif user_input == "3":
             self.result = self.operator.multiplication(operation)
-        elif user_input == "4":
-            self.result = self.operator.division(operation)
+        try:
+            if user_input == "4":
+                self.result = self.operator.division(operation)
+        except ZeroDivisionError as err:
+            print("Erreur de division par zéro")
 
         View.print_result(operation, self.result)
         View.continue_message()
