@@ -1,62 +1,28 @@
-[![forthebadge](https://forthebadge.com/images/badges/made-with-python.svg)](https://forthebadge.com) [![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com)
-# Mini-Projet Calculatrice
+# Mini-projet Calculatrice
 
-Ce projet a été implémenté dans le but de s'entrainer au test unitaire à l'aide Pytest et UnitTest. Le code source
-contient un mini-projet calculatrice qui permet d'effectuer 4 opérations différentes (addition, soustraction, 
-multiplication et division). Vous pourrez ainsi développer l'ensemble des scénarios nécessaires afin de tester 
-l'ensemble du code source. À noter que des propositions de corrections sont mises à disposition dans différentes branches 
-du répertoire.
-
-## Pré-requis
-
-* Installer Python 3 : [Téléchargement Python 3](https://www.python.org/downloads/)
-* Installer git : [Téléchargement Git](https://git-scm.com/book/fr/v2/D%C3%A9marrage-rapide-Installation-de-Git)
+Exercice de tests unitaires à partir d’une calculatrice Python en console. Cette branche met l’accent sur les tests paramétrés avec pytest pour l’addition, la soustraction, la multiplication et la division.
 
 ## Installation
 
-### 1. Télécharger le projet sur votre répertoire local : 
-```
-git clone https://github.com/OpenClassrooms-Student-Center/4425126-testing-python.git 
-cd 4425126-testing-python
-```
-### 2. Mettre en place un environnement virtuel :
-* Créer l'environnement virtuel: `python -m venv venv`
-* Activer l'environnement virtuel :
-    * Windows : `venv\Scripts\activate.bat`
-    * Unix/MacOS : `source venv/bin/activate`
-
-    
-### 3. Installer les dépendances du projet
-```
-pip install -r requirements.txt
+```bash
+git clone --branch parametrize-test https://github.com/john7440/test-python-calculatrice.git
+cd test-python-calculatrice
+python -m venv .venv
 ```
 
-## Démarrage
-* Lancer le script à l'aide de la commande suivante : `python main.py`
+Activer l’environnement avec `source .venv/bin/activate` (Bash) ou `.\.venv\Scripts\Activate.ps1` (PowerShell), puis :
 
-## Corrections
-1. Proposition de correction pour les tests unitaires avec UnitTest :
-```
-git checkout unittest-test
-python -m unittest discover tests/
+```bash
+python -m pip install -r requirements.txt
+python main.py
 ```
 
-2. Proposition de correction pour les tests unitaires avec Pytest :
-```
-git checkout pytest-test
-pytest
+## Tests
+
+```bash
+python -m pytest -q
 ```
 
-3. Proposition de correction pour les mocks avec Pytest:
-```
-git checkout mock-test
-pytest
-```
+Les cas sont définis dans [`tests/test_operators.py`](tests/test_operators.py). Les versions de pytest et flake8 épinglées dans [`requirements.txt`](requirements.txt) sont anciennes ; leur compatibilité avec les versions Python récentes n’est pas garantie.
 
-4. Proposition de correction pour les tests paramétriques Pytest :
-```
-git checkout parametrize-test
-pytest
-```
-
-
+Exercice d’origine : [OpenClassrooms, initiation aux tests Python](https://github.com/OpenClassrooms-Student-Center/4425126-testing-python).
